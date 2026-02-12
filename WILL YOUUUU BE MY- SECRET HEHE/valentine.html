@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine?</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #fff5fa, #f6d3e3);
+    font-family: Georgia, serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+h1 {
+    color: #6a1b4d;
+    font-size: 2.6em;
+    margin-bottom: 30px;
+}
+
+.main {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    width: 95vw;
+    max-width: 1400px;
+    z-index: 2;
+}
+
+/* 🌸 FLOWER */
+.flower-area {
+    position: relative;
+    width: 220px;
+    height: 380px;
+}
+
+.stem {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 6px;
+    height: 0;
+    background: linear-gradient(#3b7a3f, #2f5e34);
+    transform: translateX(-50%);
+    transition: height 1s ease;
+    border-radius: 3px;
+}
+
+.flower {
+    position: absolute;
+    bottom: 180px;
+    left: 50%;
+    width: 160px;
+    height: 160px;
+    transform: translateX(-50%) scale(0.2);
+    transition: transform 1s ease;
+}
+
+.petal {
+    position: absolute;
+    width: 60px;
+    height: 95px;
+    background: radial-gradient(circle at top, #ffd1e6, #e88ab5);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    opacity: 0;
+    transform-origin: center center;
+    transition: opacity 1s ease;
+}
+
+.petal:nth-child(1) { transform: translate(-50%, -50%) rotate(0deg) translateY(-80px); }
+.petal:nth-child(2) { transform: translate(-50%, -50%) rotate(60deg) translateY(-80px); }
+.petal:nth-child(3) { transform: translate(-50%, -50%) rotate(120deg) translateY(-80px); }
+.petal:nth-child(4) { transform: translate(-50%, -50%) rotate(180deg) translateY(-80px); }
+.petal:nth-child(5) { transform: translate(-50%, -50%) rotate(240deg) translateY(-80px); }
+.petal:nth-child(6) { transform: translate(-50%, -50%) rotate(300deg) translateY(-80px); }
+
+.center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100px;
+    height: 100px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, #fff3a0, #f2c94c);
+    border-radius: 50%;
+}
+
+/* 📜 POEM */
+.poem {
+    max-width: 380px;
+    font-size: 1.05em;
+    line-height: 1.6;
+    color: #6a1b4d;
+    white-space: pre-line;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+/* 🔘 BUTTONS */
+.buttons {
+    margin-top: 40px;
+}
+
+button {
+    padding: 12px 28px;
+    font-size: 1.2em;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+}
+
+#yes {
+    background: #e88ab5;
+    color: white;
+}
+
+#no {
+    background: #d6d6d6;
+    position: fixed;
+    z-index: 3;
+}
+
+/* 💕 FALLING HEARTS */
+.falling-heart {
+    position: fixed;
+    top: -40px;
+    color: #ff5fa2;
+    animation: fall linear forwards;
+    z-index: 1;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* 🎉 POPUP */
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.popup.show {
+    display: flex;
+}
+
+.popup.hide {
+    animation: fadeOut 0.4s ease forwards;
+}
+
+.popup-content {
+    background: radial-gradient(circle, #ffe0f0, #f06292);
+    color: white;
+    font-size: 3em;
+    padding: 80px 100px;
+    border-radius: 40px;
+    text-align: center;
+    cursor: pointer;
+    animation: popIn 0.6s ease-out forwards,
+               softPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.3); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+@keyframes softPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Will you be my Valentine?</h1>
+
+<div class="main">
+    <div class="flower-area">
+        <div class="stem" id="stem"></div>
+        <div class="flower" id="flower">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="center"></div>
+        </div>
+    </div>
+
+    <div class="poem" id="poem">
+the sun shines upon my eyes, 
+just like your sight lights up my mind. 
+i cannot command what goes on inside me,
+but i can choose who i want to wake up next to.
+
+on a beautiful spring day,
+just like a flower, i will open my petals.
+blooming with feelings each time i see you,
+my heart will grow brighter for you.
+
+demanding your light,
+as my mind blooms for you,
+even more feelings grow inside me,
+all leading to the same truth.
+
+so, my love,
+will you be mine?
+    </div>
+</div>
+
+<div class="buttons">
+    <button id="yes">YES</button>
+</div>
+
+<button id="no">NO</button>
+
+<!-- 🎶 MUSIC -->
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🎉 POPUP -->
+<div class="popup" id="popup">
+    <div class="popup-content">
+        YEEEEEEEEEEEEEEEEEEEEEEEEEEEEYYYYY 💖<br><br>
+        <small>(click to close and then come to give me a kiss hehe:3)</small>
+    </div>
+</div>
+
+<script>
+let stage = 0;
+
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const stem = document.getElementById("stem");
+const flower = document.getElementById("flower");
+const petals = document.querySelectorAll(".petal");
+const poem = document.getElementById("poem");
+const popup = document.getElementById("popup");
+const music = document.getElementById("music");
+
+/* 🔓 unlock audio on first interaction */
+document.addEventListener("click", () => {
+    if (music.paused) music.play().catch(() => {});
+}, { once: true });
+
+function moveNo() {
+    no.style.left = Math.random() * (window.innerWidth - 120) + "px";
+    no.style.top = Math.random() * (window.innerHeight - 60) + "px";
+}
+moveNo();
+no.addEventListener("mouseenter", moveNo);
+no.addEventListener("touchstart", moveNo);
+
+setInterval(() => {
+    for (let i = 0; i < 4; i++) {
+        const h = document.createElement("div");
+        h.className = "falling-heart";
+        h.innerHTML = "♥";
+        h.style.left = Math.random() * window.innerWidth + "px";
+        h.style.fontSize = 14 + Math.random() * 20 + "px";
+        h.style.animationDuration = 3 + Math.random() * 4 + "s";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 7000);
+    }
+}, 600);
+
+yes.addEventListener("click", () => {
+    stage++;
+
+    if (stage === 1) {
+        stem.style.height = "180px";
+        flower.style.transform = "translateX(-50%) scale(0.5)";
+    }
+
+    if (stage === 2) {
+        flower.style.transform = "translateX(-50%) scale(0.85)";
+        petals.forEach(p => p.style.opacity = "0.6");
+    }
+
+    if (stage === 3) {
+        flower.style.transform = "translateX(-50%) scale(1)";
+        petals.forEach(p => p.style.opacity = "1");
+    }
+
+    if (stage === 4) {
+        poem.style.opacity = "1";
+        no.style.display = "none";
+    }
+
+    if (stage === 5) {
+        popup.classList.add("show");
+    }
+});
+
+/* ❌ close popup */
+popup.addEventListener("click", () => {
+    popup.classList.add("hide");
+    setTimeout(() => {
+        popup.style.display = "none";
+    }, 400);
+});
+</script>
+
+</body>
+</html>
